@@ -1,0 +1,202 @@
+:root {
+  color-scheme: dark;
+  --bg-1: #07111f;
+  --bg-2: #10243c;
+  --panel: rgba(10, 20, 35, 0.84);
+  --panel-border: rgba(255, 255, 255, 0.16);
+  --text: #f5f8ff;
+  --muted: #98a9c6;
+  --accent: #55d2ff;
+  --accent-2: #7c6cff;
+  --good: #39d98a;
+  --warn: #ffb84d;
+  --bad: #ff5c7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.background-glow {
+  position: fixed;
+  inset: auto auto -10% -8%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(85, 210, 255, 0.45), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.app-shell {
+  width: min(100%, 560px);
+  padding: 24px;
+}
+
+.panel {
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  font-size: 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px rgba(85, 210, 255, 0.2);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+}
+
+.subtitle {
+  margin: 10px 0 22px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.label-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #dce8ff;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+input:focus {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+button {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 12px 30px rgba(85, 210, 255, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(85, 210, 255, 0.28);
+}
+
+.result-card {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.result-card.empty {
+  color: var(--muted);
+}
+
+.result-card.loading {
+  border-color: rgba(85, 210, 255, 0.4);
+}
+
+.result-card.strong {
+  border-color: rgba(57, 217, 138, 0.45);
+  background: rgba(57, 217, 138, 0.12);
+}
+
+.result-card.medium {
+  border-color: rgba(255, 184, 77, 0.45);
+  background: rgba(255, 184, 77, 0.12);
+}
+
+.result-card.weak {
+  border-color: rgba(255, 92, 122, 0.45);
+  background: rgba(255, 92, 122, 0.12);
+}
+
+.result-card.error {
+  border-color: rgba(255, 92, 122, 0.5);
+  background: rgba(255, 92, 122, 0.16);
+}
+
+.result-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.result-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.result-card li + li {
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+}

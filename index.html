@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="app-shell">
+    <div class="panel">
+      <div class="brand">
+        <div class="brand-badge">🔐</div>
+        <div>
+          <p class="eyebrow">Cyber Security Lab</p>
+          <h1>Password Strength Analyzer</h1>
+        </div>
+      </div>
+
+      <p class="subtitle">
+        Check whether your password is strong, reused, and ready for safer accounts.
+      </p>
+
+      <label class="input-group" for="pwd">
+        <span class="label-text">Password</span>
+        <input type="password" id="pwd" placeholder="Enter a password to analyze" />
+      </label>
+
+      <button onclick="check()">Analyze Password</button>
+
+      <div id="result" class="result-card empty">
+        <p>Your results will appear here after analysis.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
